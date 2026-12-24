@@ -1,0 +1,6 @@
+streamlit
+openpyxl
+openai
+python-dotenv
+google-genai
+
