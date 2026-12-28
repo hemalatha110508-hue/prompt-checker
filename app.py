@@ -255,12 +255,15 @@ st.markdown("""
     padding-top: 2rem;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     color: #172b4d !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    -webkit-text-fill-color: #172b4d !important;
 }
-
 p, label, li {
-    color: #344054;
+    color: #344054 !important;
+    opacity: 1 !important;
 }
 
 section[data-testid="stSidebar"] {
