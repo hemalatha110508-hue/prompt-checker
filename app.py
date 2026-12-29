@@ -743,13 +743,14 @@ elif page == "Compare Prompts":
     if st.button("Compare Now"):
 
         if not prompt_a.strip() or not prompt_b.strip():
-
             st.warning("Please enter both prompts.")
 
-        else:
+        elif not API_KEY:
+            st.error("API key not found. Check your Secrets.")
 
+        else:
             comparison = f"""
-Compare these two prompts.
+Compare these two prompts. Do not answer them.
 
 PROMPT A:
 {prompt_a}
@@ -757,25 +758,23 @@ PROMPT A:
 PROMPT B:
 {prompt_b}
 
-Start with:
-Score: NN/100
-
-Compare them briefly.
-Include which prompt is better,
-strengths, weaknesses and improvements.
-Keep the response under 150 words.
+First line must be: **Best Prompt: A** or **Best Prompt: B**
+You must choose one.
+Then give the reason and one improvement in simple English.
+Keep it under 100 words.
 """
 
-            with st.spinner("Comparing prompts..."):
-
-                result, error = analyse_prompt(comparison)
-
-            if error:
-                st.error(error)
-
-            else:
+            try:
+                with st.spinner("Comparing prompts..."):
+                    response = get_gemini_client().models.generate_content(
+                        model=MODEL,
+                        contents=comparison
+                    )
                 st.markdown("### Comparison Result")
-                st.markdown(result["feedback"])
+                st.markdown(response.text)
+
+            except Exception as e:
+                st.error("Comparison failed: " + str(e))
 
 # =====================================
 # ANALYSIS RESULTS
