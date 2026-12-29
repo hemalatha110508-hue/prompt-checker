@@ -6,6 +6,9 @@ Prompt Checker is an AI-powered web application developed using Python and Strea
 
 The application analyzes a given prompt and provides a quality score, strengths, weaknesses, suggestions for improvement, and an improved version of the prompt.
 
+## Live Demo
+[Open Prompt Checker]https://prompt-checker-erjkoupq5wst8ekq5e6tja.streamlit.app
+
 ## Features
 
 - **User Registration:** Create a new account.
